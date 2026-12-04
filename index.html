@@ -40,7 +40,7 @@
 <section id="quiz" class="screen">
 <button class="btn ghost back" onclick="pauseGame()">Ⅱ Pause / Finish</button>
 <div class="quizbox">
-<div class="quiztop"><span id="quizCategory">Number Series</span><span>🔥 Streak <b id="streak">0</b></span><span>⭐ <b id="score">0</b></span></div>
+<div class="quiztop"><span id="quizCategory">Number Series</span><label style="display:flex;align-items:center;gap:5px;color:#dce7ff">🌐 <select id="languageSelect" onchange="setLanguage(this.value)" aria-label="Select language" style="background:#1a2b50;color:#fff;border:1px solid #49618e;border-radius:9px;padding:6px;font:inherit"><option value="en">English</option><option value="or">ଓଡ଼ିଆ</option><option value="hi">हिन्दी</option></select></label><span>🔥 Streak <b id="streak">0</b></span><span>⭐ <b id="score">0</b></span></div>
 <div class="progress"><i id="quizProgress"></i></div>
 <div class="quiztop"><span id="difficultyLabel">EASY</span><span id="questionNo">Question 1</span><span id="attemptLabel"></span></div>
 <div class="question" id="question">Question appears here</div>
@@ -128,16 +128,80 @@ function makeQ(){
  seenQuestions.add(q.question);
  return q;
 }
+
+let currentLanguage='en';
+const languageText={
+or:{
+"Find the next number:":"ପରବର୍ତ୍ତୀ ସଂଖ୍ୟା ଖୋଜନ୍ତୁ:",
+"Calculate ":"ହିସାବ କରନ୍ତୁ ",
+"What is ":"କେତେ ହେବ ",
+" of ":" ର ",
+"What is the smaller angle between the clock hands at ":"ଘଣ୍ଟାର କଣ୍ଟା ମଧ୍ୟରେ ଛୋଟ କୋଣ କେତେ, ସମୟ ",
+"Complete the analogy: ":"ସମ୍ପର୍କଟି ପୂରଣ କରନ୍ତୁ: ",
+"If ":"ଯଦି "," and ":" ଏବଂ "," sit in a row facing north. Who is sitting in the middle?":" ଉତ୍ତର ଦିଗକୁ ମୁହଁ କରି ଧାଡ଼ିରେ ବସିଛନ୍ତି। ମଝିରେ କିଏ ବସିଛନ୍ତି?",
+"How is the first person related to C/R/O/Z?":"ପ୍ରଥମ ବ୍ୟକ୍ତିଙ୍କର ସମ୍ପର୍କ କ'ଣ?",
+" In which direction is he from the starting point?":" ଆରମ୍ଭ ସ୍ଥାନରୁ ସେ କେଉଁ ଦିଗରେ ଅଛନ୍ତି?",
+"Ravi walks ":"ରବି ଚାଲନ୍ତି "," km north and then ":" କି.ମି. ଉତ୍ତର ଦିଗକୁ ଏବଂ ପରେ "," km east.":" କି.ମି. ପୂର୍ବ ଦିଗକୁ।",
+"Find the next number":"ପରବର୍ତ୍ତୀ ସଂଖ୍ୟା ଖୋଜନ୍ତୁ",
+" A product costs ₹":" ଗୋଟିଏ ଜିନିଷର ମୂଲ୍ୟ ₹",". It gets a ":"। ଏଥିରେ ","% discount. Find the selling price.":"% ରିହାତି ମିଳେ। ବିକ୍ରୟ ମୂଲ୍ୟ କେତେ?",
+"Red":"ଲାଲ","Blue":"ନୀଳ","Green":"ସବୁଜ","Yellow":"ହଳଦିଆ","Violet":"ବାଇଗଣୀ","Orange":"କମଳା",
+"North-East":"ଉତ୍ତର-ପୂର୍ବ","North":"ଉତ୍ତର","South":"ଦକ୍ଷିଣ","East":"ପୂର୍ବ","West":"ପଶ୍ଚିମ",
+"Uncle":"ମାମୁଁ / କକା","Aunt":"ମାଉସୀ / ପିଉସୀ","Grandfather":"ଜେଜେବାପା","Mother":"ମାଆ","Brother":"ଭାଇ","Sister":"ଭଉଣୀ",
+"Correct! ":"ସଠିକ୍! ","Correct answer: ":"ସଠିକ୍ ଉତ୍ତର: ","No attempts left. Answer: ":"ଆଉ ସୁଯୋଗ ନାହିଁ। ଉତ୍ତର: ",
+"Not quite — try again. ":"ଠିକ୍ ହୋଇନାହିଁ — ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ। "," attempts remaining.":" ଟି ସୁଯୋଗ ବାକି ଅଛି।",
+"Please enter an answer.":"ଦୟାକରି ଉତ୍ତର ଲେଖନ୍ତୁ।",
+"Hour hand = ":"ଘଣ୍ଟା କଣ୍ଟା = ","°, minute hand = ":"°, ମିନିଟ୍ କଣ୍ଟା = ","°. Smaller angle is calculated between them.":"°। ଏହାମାନଙ୍କ ମଧ୍ୟରେ ଛୋଟ କୋଣ ନିର୍ଣ୍ଣୟ କରନ୍ତୁ।"
+},
+hi:{
+"Find the next number:":"अगली संख्या ज्ञात कीजिए:",
+"Calculate ":"गणना कीजिए ",
+"What is ":"कितना है ",
+" of ":" का ",
+"What is the smaller angle between the clock hands at ":"समय ",
+"Complete the analogy: ":"सादृश्य पूरा कीजिए: ",
+"If ":"यदि "," and ":" और "," sit in a row facing north. Who is sitting in the middle?":" उत्तर की ओर मुख करके पंक्ति में बैठे हैं। बीच में कौन बैठा है?",
+"How is the first person related to C/R/O/Z?":"पहले व्यक्ति का संबंध क्या है?",
+" In which direction is he from the starting point?":" वह शुरुआती स्थान से किस दिशा में है?",
+"Ravi walks ":"रवि "," km north and then ":" किमी उत्तर की ओर चलता है और फिर "," km east.":" किमी पूर्व की ओर चलता है।",
+" A product costs ₹":" एक वस्तु की कीमत ₹",". It gets a ":" है। इस पर ","% discount. Find the selling price.":"% छूट मिलती है। विक्रय मूल्य ज्ञात कीजिए।",
+"Red":"लाल","Blue":"नीला","Green":"हरा","Yellow":"पीला","Violet":"बैंगनी","Orange":"नारंगी",
+"North-East":"उत्तर-पूर्व","North":"उत्तर","South":"दक्षिण","East":"पूर्व","West":"पश्चिम",
+"Uncle":"चाचा / मामा","Aunt":"चाची / मौसी","Grandfather":"दादा","Mother":"माता","Brother":"भाई","Sister":"बहन",
+"Correct! ":"सही! ","Correct answer: ":"सही उत्तर: ","No attempts left. Answer: ":"कोशिशें समाप्त। उत्तर: ",
+"Not quite — try again. ":"सही नहीं — फिर प्रयास करें। "," attempts remaining.":" प्रयास बाकी हैं।",
+"Please enter an answer.":"कृपया उत्तर लिखें।"
+}
+};
+function translateText(value){
+ if(currentLanguage==='en')return value;
+ let out=String(value);
+ const dict=languageText[currentLanguage];
+ // Replace longer phrases first to preserve sentence context.
+ Object.keys(dict).sort((a,b)=>b.length-a.length).forEach(k=>{out=out.split(k).join(dict[k])});
+ return out;
+}
+function setLanguage(lang){
+ currentLanguage=lang;
+ if(q)renderCurrentQuestion();
+}
+function renderCurrentQuestion(){
+ $('question').textContent=translateText(q.question);
+ $('feedback').textContent='';
+ if(!q.typed){
+   $('mcqOptions').innerHTML=q.options.map((o,i)=>`<button class="opt" onclick="chooseAnswer(this,${JSON.stringify(o).replace(/"/g,'&quot;')})"><b>${'ABCD'[i]}.</b> ${translateText(o)}</button>`).join('');
+ }
+}
+
 function startGame(m,d){mode=m;difficulty=d||'easy';lastMode=m;lastDifficulty=d||'easy';score=0;answered=0;correct=0;streak=0;questionCount=0;seenQuestions=new Set();show('quiz');$('quizCategory').textContent=game.name;nextQuestion()}
 function nextQuestion(){
- q=makeQ();attempts=0;locked=false;questionCount++;$('question').textContent=q.question;$('difficultyLabel').textContent=(mode==='endless'?(questionCount<=5?'BASIC':questionCount<=12?'MODERATE':'ADVANCE'):difficulty).toUpperCase();$('questionNo').textContent='Question '+questionCount;$('score').textContent=score;$('streak').textContent=streak;$('feedback').textContent='';$('nextBtn').classList.add('hidden');$('attemptLabel').textContent=q.typed?'3 attempts':'';
+ q=makeQ();attempts=0;locked=false;questionCount++;$('question').textContent=translateText(q.question);$('difficultyLabel').textContent=(mode==='endless'?(questionCount<=5?'BASIC':questionCount<=12?'MODERATE':'ADVANCE'):difficulty).toUpperCase();$('questionNo').textContent='Question '+questionCount;$('score').textContent=score;$('streak').textContent=streak;$('feedback').textContent='';$('nextBtn').classList.add('hidden');$('attemptLabel').textContent=q.typed?'3 attempts':'';
  $('mcqOptions').classList.toggle('hidden',q.typed);$('typedArea').classList.toggle('hidden',!q.typed);$('typedAnswer').value='';
- if(q.typed){$('typedAnswer').focus()}else{$('mcqOptions').innerHTML=q.options.map((o,i)=>`<button class="opt" onclick="chooseAnswer(this,${JSON.stringify(o).replace(/"/g,'&quot;')})"><b>${'ABCD'[i]}.</b> ${o}</button>`).join('')}
+ if(q.typed){$('typedAnswer').focus()}else{$('mcqOptions').innerHTML=q.options.map((o,i)=>`<button class="opt" onclick="chooseAnswer(this,${JSON.stringify(o).replace(/"/g,'&quot;')})"><b>${'ABCD'[i]}.</b> ${translateText(o)}</button>`).join('')}
  $('quizProgress').style.width=(mode==='endless'?Math.min(100,questionCount*4):Math.min(100,questionCount*10))+'%';
 }
 function normalize(s){return String(s).trim().toLowerCase().replace(/[₹,\s]/g,'').replace(/°/g,'')}
-function chooseAnswer(el,val){if(locked)return;locked=true;answered++;let ok=normalize(val)===normalize(q.answer);if(ok){correct++;streak++;score+=10+(streak>2?5:0);el.classList.add('correct');$('feedback').textContent='✓ Correct! '+q.explain}else{streak=0;el.classList.add('wrong');$('feedback').textContent='✗ Correct answer: '+q.answer+'. '+q.explain}document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(normalize(b.textContent.replace(/^[A-D]\.\s*/,''))===normalize(q.answer))b.classList.add('correct')});$('score').textContent=score;$('streak').textContent=streak;$('nextBtn').classList.remove('hidden')}
-function submitTyped(){if(locked)return;let val=$('typedAnswer').value;if(!val.trim()){toast('Please enter an answer.');return}attempts++;$('attemptLabel').textContent=(3-attempts)+' attempts left';if(normalize(val)===normalize(q.answer)){locked=true;answered++;correct++;streak++;score+=10+(streak>2?5:0);$('feedback').textContent='✓ Correct! '+q.explain;$('nextBtn').classList.remove('hidden')}else if(attempts>=3){locked=true;answered++;streak=0;$('feedback').textContent='✗ No attempts left. Answer: '+q.answer+'. '+q.explain;$('nextBtn').classList.remove('hidden')}else{$('feedback').textContent='Not quite — try again. '+(3-attempts)+' attempts remaining.'}$('score').textContent=score;$('streak').textContent=streak}
+function chooseAnswer(el,val){if(locked)return;locked=true;answered++;let ok=normalize(val)===normalize(q.answer);if(ok){correct++;streak++;score+=10+(streak>2?5:0);el.classList.add('correct');$('feedback').textContent='✓ '+translateText('Correct! ')+translateText(q.explain)}else{streak=0;el.classList.add('wrong');$('feedback').textContent='✗ '+translateText('Correct answer: ')+translateText(q.answer)+'. '+translateText(q.explain)}document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(normalize(b.textContent.replace(/^[A-D]\.\s*/,''))===normalize(q.answer))b.classList.add('correct')});$('score').textContent=score;$('streak').textContent=streak;$('nextBtn').classList.remove('hidden')}
+function submitTyped(){if(locked)return;let val=$('typedAnswer').value;if(!val.trim()){toast(translateText('Please enter an answer.'));return}attempts++;$('attemptLabel').textContent=(3-attempts)+' attempts left';if(normalize(val)===normalize(q.answer)){locked=true;answered++;correct++;streak++;score+=10+(streak>2?5:0);$('feedback').textContent='✓ '+translateText('Correct! ')+translateText(q.explain);$('nextBtn').classList.remove('hidden')}else if(attempts>=3){locked=true;answered++;streak=0;$('feedback').textContent='✗ '+translateText('No attempts left. Answer: ')+translateText(q.answer)+'. '+translateText(q.explain);$('nextBtn').classList.remove('hidden')}else{$('feedback').textContent=translateText('Not quite — try again. ')+(3-attempts)+translateText(' attempts remaining.')}$('score').textContent=score;$('streak').textContent=streak}
 function pauseGame(){finish()}
 function finish(){let earned=score;xp+=earned;level=Math.floor(xp/100)+1;$('xp').textContent=xp;$('level').textContent=level;$('progressLabel').textContent=(xp%100)+' / 100 XP';$('progressBar').style.width=(xp%100)+'%';let awards=[];if(correct>=1)awards.push('🥇 First Victory');if(correct>=5)awards.push('🔥 Sharp Mind');if(streak>=3)awards.push('⚡ Streak Master');if(score>=100)awards.push('🏆 Century Club');$('awards').innerHTML=awards.length?awards.map(a=>`<span class="award">${a}</span>`).join(''):'<span class="award">🔒 First Victory</span>';$('resultAwards').innerHTML=awards.map(a=>`<span class="award">${a}</span>`).join('');$('finalScore').textContent=score;$('resultTitle').textContent=correct>=5?'Excellent performance!':correct>0?'Well played!':'Keep practising!';$('resultMedal').textContent=correct>=5?'🏆':correct>0?'🥈':'🎯';$('resultSummary').textContent=`You answered ${answered} questions, with ${correct} correct. Accuracy: ${answered?Math.round(correct/answered*100):0}%. You earned ${earned} XP.`;show('result')}
 function replay(){startGame(lastMode,lastDifficulty)}
