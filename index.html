@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080f25">
+<meta name="description" content="MetMik — brain training and competitive exam IQ games.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>MetMik — IQ Arena</title>
+<style>
+:root{--bg:#080f25;--panel:#111c39;--panel2:#172548;--line:#26375f;--text:#f4f7ff;--muted:#9aabce;--cyan:#38d9ff;--violet:#9270ff;--green:#52e0a0;--gold:#ffd166;--red:#ff7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#172b55 0,transparent 42%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}.app{max-width:980px;margin:auto;padding:16px 15px 70px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:10px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;color:#071329;font-size:24px;font-weight:950;box-shadow:0 7px 24px #38d9ff33}.brand h1{font-size:23px;letter-spacing:.4px;margin:0}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}.stats{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.pill{background:#142344;border:1px solid var(--line);padding:8px 10px;border-radius:30px;font-size:12px;color:#dce7ff}.hero{background:linear-gradient(120deg,#172b55,#25245b 75%,#173b5a);border:1px solid #334777;border-radius:25px;padding:23px;position:relative;overflow:hidden;margin-bottom:20px}.hero:after{content:"✦";position:absolute;right:24px;top:8px;font-size:100px;color:#ffffff0b}.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:2px}.hero h2{font-size:clamp(25px,6vw,38px);line-height:1.12;margin:9px 0}.hero p{color:#c1cde8;max-width:560px;margin:0 0 17px;font-size:14px}.btn{border:0;border-radius:13px;padding:12px 17px;font-weight:800;color:#071329;background:linear-gradient(100deg,var(--cyan),#8b9cff);box-shadow:0 7px 20px #38d9ff22}.btn.secondary{background:#1b2b50;color:#e8efff;border:1px solid #3a4e7d;box-shadow:none}.btn.ghost{background:transparent;border:1px solid #425782;color:#dce7ff;box-shadow:none}.section-head{display:flex;align-items:end;justify-content:space-between;margin:23px 2px 12px}.section-head h3{margin:0;font-size:18px}.section-head span{font-size:11px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.game-card{background:linear-gradient(145deg,var(--panel2),#101a34);border:1px solid var(--line);border-radius:18px;padding:15px;text-align:left;color:var(--text);min-height:116px;transition:.15s}.game-card:active{transform:scale(.98)}.game-card .emoji{font-size:25px}.game-card strong{display:block;margin:8px 0 3px;font-size:14px}.game-card small{color:var(--muted);font-size:11px}.game-card .tag{float:right;color:var(--cyan);font-size:10px;font-weight:800}.wide-card{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:18px;margin-top:14px}.progress{height:8px;background:#263657;border-radius:10px;overflow:hidden;margin:9px 0}.progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--violet));width:0%}.screen{display:none}.screen.active{display:block}.back{margin:2px 0 16px}.subhead{margin:0 0 6px;font-size:25px}.muted{color:var(--muted)}.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.mode{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:left;color:var(--text)}.mode b{display:block;font-size:16px;margin:7px 0}.mode span{color:var(--muted);font-size:12px}.difficulty{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0}.difficulty button{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 5px;color:var(--text);font-weight:800}.difficulty button small{display:block;color:var(--muted);font-weight:400;margin-top:5px}.quizbox{background:linear-gradient(145deg,#142344,#101a33);border:1px solid #31436b;border-radius:22px;padding:19px;margin-top:15px}.quiztop{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px}.question{font-size:clamp(20px,5vw,27px);font-weight:800;line-height:1.35;margin:22px 0}.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}.opt{background:#1a2b50;color:#eef3ff;border:1px solid #3a4e79;border-radius:13px;padding:14px;text-align:left;font-weight:700}.opt:disabled{opacity:.8}.opt.correct{border-color:var(--green);background:#164635}.opt.wrong{border-color:var(--red);background:#512638}.answer-row{display:flex;gap:8px}.answer-row input{min-width:0;flex:1;background:#0b1530;border:1px solid #43577f;border-radius:12px;padding:13px;color:white;font-size:16px}.feedback{min-height:25px;margin:12px 0;color:var(--gold);font-size:13px}.quiz-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.result{text-align:center;padding:28px 15px}.result .medal{font-size:55px}.result h2{font-size:29px;margin:9px 0}.result-score{font-size:44px;font-weight:950;color:var(--cyan)}.result p{color:var(--muted)}.hidden{display:none!important}.footer{position:fixed;bottom:0;left:0;right:0;text-align:right;padding:8px 14px calc(8px + env(safe-area-inset-bottom));font-size:10px;color:#8192b5;background:linear-gradient(90deg,transparent,#080f25 25%,#080f25);pointer-events:none}.toast{position:fixed;left:50%;bottom:65px;transform:translateX(-50%);background:#20345d;border:1px solid #49618e;padding:10px 15px;border-radius:12px;font-size:13px;display:none;z-index:5}.toast.show{display:block}.badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.award{border:1px solid #66552c;background:#352d1c;color:#ffe29b;padding:8px 10px;border-radius:20px;font-size:11px}.notice{font-size:11px;color:var(--muted);line-height:1.5;margin-top:12px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.game-card{min-height:140px}.app{padding-top:24px}.hero{padding:30px}.mode-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:380px){.stats .pill{font-size:10px;padding:7px}.grid{gap:8px}.game-card{padding:12px}.options{grid-template-columns:1fr}.difficulty{gap:5px}.difficulty button{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><div class="logo">M</div><div><h1>MetMik</h1><small>IQ ARENA • TRAIN YOUR BRAIN</small></div></div><div class="stats"><div class="pill">⭐ <b id="xp">0</b> XP</div><div class="pill">🏆 Level <b id="level">1</b></div></div></header>
+
+<main id="home" class="screen active">
+<section class="hero"><div class="eyebrow">WELCOME TO YOUR BRAIN ARENA</div><h2>Think faster.<br>Rise smarter.</h2><p>Sharpen your reasoning for UPSC, SSC, Railway, Banking, Police and other government examinations — one challenge at a time.</p><button class="btn" onclick="scrollToGames()">⚡ Start playing</button></section>
+<div class="section-head"><h3>Choose your challenge</h3><span>8 core games + bonus</span></div>
+<div class="grid" id="games"></div>
+<section class="wide-card"><div style="display:flex;justify-content:space-between;gap:10px"><b>🎯 Your arena progress</b><span class="muted" id="progressLabel">0 / 100 XP</span></div><div class="progress"><i id="progressBar"></i></div><div class="muted" style="font-size:11px">Earn XP by solving questions. Every 100 XP advances your level.</div><div class="badge-row" id="awards"><span class="award">🔒 First Victory</span></div></section>
+<p class="notice">MetMik runs without accounts or a database. Your current session score is temporary and resets when the page is closed or refreshed. Questions are generated locally by the app; no external AI service is used.</p>
+</main>
+
+<section id="choose" class="screen">
+<button class="btn ghost back" onclick="goHome()">← Dashboard</button>
+<div class="eyebrow">SELECT YOUR GAME</div><h2 class="subhead" id="chosenTitle">Game</h2><p class="muted" id="chosenDesc">Train your mind.</p>
+<div class="mode-grid">
+<button class="mode" onclick="startGame('endless')"><div style="font-size:28px">🚀</div><b>Basic to Advance</b><span>Continuous level progression. Pause whenever you want and see your result.</span></button>
+<button class="mode" onclick="showDifficulty()"><div style="font-size:28px">🎯</div><b>Select Category</b><span>Choose Easy, Moderate or Advance and practise at your pace.</span></button>
+</div>
+<div id="difficultyPanel" class="hidden"><h3>Choose difficulty</h3><div class="difficulty"><button onclick="startGame('category','easy')">🟢 Easy<small>Foundation</small></button><button onclick="startGame('category','moderate')">🟡 Moderate<small>Exam standard</small></button><button onclick="startGame('category','advance')">🔴 Advance<small>Challenge</small></button></div></div>
+</section>
+
+<section id="quiz" class="screen">
+<button class="btn ghost back" onclick="pauseGame()">Ⅱ Pause / Finish</button>
+<div class="quizbox">
+<div class="quiztop"><span id="quizCategory">Number Series</span><span>🔥 Streak <b id="streak">0</b></span><span>⭐ <b id="score">0</b></span></div>
+<div class="progress"><i id="quizProgress"></i></div>
+<div class="quiztop"><span id="difficultyLabel">EASY</span><span id="questionNo">Question 1</span><span id="attemptLabel"></span></div>
+<div class="question" id="question">Question appears here</div>
+<div id="mcqOptions" class="options"></div>
+<div id="typedArea" class="hidden"><div class="answer-row"><input id="typedAnswer" inputmode="decimal" autocomplete="off" placeholder="Type your answer"><button class="btn" onclick="submitTyped()">Submit</button></div><div class="muted" style="font-size:11px;margin-top:8px">You have 3 attempts for this question.</div></div>
+<div class="feedback" id="feedback" aria-live="polite"></div>
+<div class="quiz-actions"><button class="btn secondary hidden" id="nextBtn" onclick="nextQuestion()">Next challenge →</button><button class="btn ghost" onclick="pauseGame()">Finish & see result</button></div>
+</div>
+</section>
+
+<section id="result" class="screen">
+<div class="result"><div class="medal" id="resultMedal">🏆</div><div class="eyebrow">CHALLENGE COMPLETE</div><h2 id="resultTitle">Well played!</h2><div class="result-score" id="finalScore">0</div><b>Points earned</b><p id="resultSummary">You completed your session.</p><div class="badge-row" style="justify-content:center" id="resultAwards"></div><div style="display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:23px"><button class="btn" onclick="replay()">Play again</button><button class="btn secondary" onclick="goHome()">Dashboard</button></div></div>
+</section>
+</div>
+<div class="footer">Producer – Ansuman13</div><div id="toast" class="toast"></div>
+<script>
+const games=[
+{id:'series',name:'Mathematical Number Series',icon:'🔢',desc:'Find patterns and missing numbers.'},
+{id:'puzzle',name:'Puzzle Setting IQ',icon:'🧩',desc:'Logic, patterns and brain teasers.'},
+{id:'colour',name:'Colouring IQ',icon:'🎨',desc:'Colour logic, sequences and visual reasoning.'},
+{id:'seating',name:'Seating Arrangement',icon:'🪑',desc:'Order people using logical clues.'},
+{id:'direction',name:'Direction Questions',icon:'🧭',desc:'Track turns, distance and direction.'},
+{id:'blood',name:'Blood Relations',icon:'👨‍👩‍👧',desc:'Decode family relationships.'},
+{id:'arithmetic',name:'General Arithmetic',icon:'➗',desc:'Percentages, ratios and everyday maths.'},
+{id:'square',name:'Squares & Cubes',icon:'📐',desc:'Mental calculation and number powers.'},
+{id:'analogy',name:'Analogy & Classification',icon:'🧠',desc:'Find relationships and odd-one-out.'},
+{id:'clock',name:'Clock & Calendar',icon:'⏰',desc:'Time, dates and calendar reasoning.'},
+{id:'coding',name:'Coding-Decoding',icon:'🔐',desc:'Crack letter and number codes.'},
+{id:'syllogism',name:'Logical Reasoning',icon:'💡',desc:'Statements, conclusions and logic.'}
+];
+let game=null,mode='category',difficulty='easy',q=null,score=0,answered=0,correct=0,streak=0,attempts=0,locked=false,questionCount=0,xp=0,level=1,history=new Set(),lastQuestionKey='',lastMode='category',lastDifficulty='easy';
+const $=id=>document.getElementById(id);
+function renderGames(){$('games').innerHTML=games.map(g=>`<button class="game-card" onclick="chooseGame('${g.id}')"><span class="tag">PLAY ›</span><span class="emoji">${g.icon}</span><strong>${g.name}</strong><small>${g.desc}</small></button>`).join('')}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0)}
+function scrollToGames(){$('games').scrollIntoView({behavior:'smooth',block:'start'})}
+function chooseGame(id){game=games.find(g=>g.id===id);$('chosenTitle').textContent=game.name;$('chosenDesc').textContent=game.desc;$('difficultyPanel').classList.add('hidden');show('choose')}
+function showDifficulty(){$('difficultyPanel').classList.remove('hidden');$('difficultyPanel').scrollIntoView({behavior:'smooth',block:'center'})}
+function goHome(){show('home')}
+function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+function pick(a){return a[rand(0,a.length-1)]}
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function makeQ(){
+ const d=mode==='endless'?(questionCount<5?'easy':questionCount<12?'moderate':'advance'):difficulty;
+ const levelN=d==='easy'?1:d==='moderate'?2:3;
+ let question='',answer='',explain='',typed=false,opts=[];
+ const mc=(q,a,e)=>({question:q,answer:String(a),explain:e,typed:false});
+ const numeric=(q,a,e)=>({question:q,answer:String(a),explain:e,typed:true});
+ const gen={
+ series(){let start=rand(2,15),step=rand(2,8),type=rand(0,2),seq=[];for(let i=0;i<5;i++)seq.push(type===0?start+i*step:type===1?start*Math.pow(2,i):start+(i*i)*step);let ans=type===0?start+5*step:type===1?start*Math.pow(2,5):start+25*step;return numeric(`Find the next number: ${seq.join(', ')}, ?`,ans,`The pattern continues with ${type===0?'addition of '+step:type===1?'doubling each time':'adding consecutive square multiples of '+step}.`)},
+ puzzle(){let a=rand(3,15),b=rand(2,9);return mc(`If ${a} + ${b} = ${a+b}, and ${a} × ${b} = ${a*b}, what is ${a}² − ${b}²?`,a*a-b*b,`Use difference of squares: ${a*a} − ${b*b} = ${a*a-b*b}.`)},
+ colour(){let colors=['Red','Blue','Green','Yellow','Violet','Orange'];let c=pick(colors),idx=colors.indexOf(c);return mc(`A colour pattern repeats in this order: ${colors.slice(0,4).join(' → ')}. What is the 7th colour?`,colors[2],`The sequence repeats every four positions. The 7th position matches the 3rd: Green.`)},
+ seating(){let names=['Amit','Bina','Charu','Deepak','Esha'];let order=shuffle(names);let left=order[0],middle=order[2];return mc(`${order.join(', ')} sit in a row facing north. Who is sitting in the middle?`,middle,`The third person in the given order is ${middle}.`)},
+ direction(){let n=rand(2,8),e=rand(2,8);return mc(`Ravi walks ${n} km north and then ${e} km east. In which direction is he from the starting point?`,'North-East','North followed by east places him to the North-East.')},
+ blood(){let pairs=[['A is the brother of B. B is the mother of C.','Uncle'],['P is the sister of Q. Q is the father of R.','Aunt'],['M is the father of N. N is the mother of O.','Grandfather'],['X is the mother of Y. Y is the brother of Z.','Mother']];let p=pick(pairs);return mc(`${p[0]} How is the first person related to C/R/O/Z?`,p[1],`Follow the family links carefully. The correct relation is ${p[1]}.`)},
+ arithmetic(){let a=rand(2,20)*5,p=pick([10,20,25,50]);return numeric(`What is ${p}% of ${a*4}?`,(p/100)*(a*4),`${p}% means ${p/100} × ${a*4} = ${(p/100)*(a*4)}.`)},
+ square(){if(Math.random()<.5){let n=rand(11,35);return numeric(`Calculate ${n}².`,n*n,`${n} × ${n} = ${n*n}.`)}let n=rand(3,12);return numeric(`Calculate ${n}³.`,n*n*n,`${n} × ${n} × ${n} = ${n*n*n}.`)},
+ analogy(){let pairs=[['Bird : Fly','Fish : Swim'],['Pen : Write','Knife : Cut'],['Doctor : Hospital','Teacher : School'],['Puppy : Dog','Kitten : Cat']];let p=pick(pairs);return mc(`Complete the analogy: ${p[0]} :: ?`,p[1],`The same relationship gives ${p[1]}.`)},
+ clock(){let h=rand(1,11),m=pick([0,15,30,45]);return mc(`What is the smaller angle between the clock hands at ${h}:${String(m).padStart(2,'0')}?`,String(Math.min(Math.abs(30*h-5.5*m),360-Math.abs(30*h-5.5*m)))+'°',`Hour hand = ${30*h+m*.5}°, minute hand = ${6*m}°. Smaller angle is calculated between them.`)},
+ coding(){let word=pick(['CAT','DOG','SUN','MAP','PEN']);let shift=levelN;let code=[...word].map(c=>String.fromCharCode(65+(c.charCodeAt(0)-65+shift)%26)).join('');return mc(`If each letter is moved ${shift} place(s) forward in the alphabet, CAT-style coding applies. What is the code for ${word}?`,code,`Move every letter ${shift} place(s) forward: ${code}.`)},
+ syllogism(){let statements=[['All roses are flowers. All flowers are plants.','All roses are plants.'],['All pens are tools. Some tools are costly.','All pens are tools.'],['No cats are dogs. All pugs are dogs.','No pugs are cats.']];let p=pick(statements);return mc(`${p[0]} Which conclusion definitely follows?`,p[1],`This conclusion follows directly from the statements.`)}
+ };
+ q=gen[game.id]();
+ // Increase complexity for higher tiers where appropriate.
+ if(levelN===2 && game.id==='series'){let a=rand(3,8);q=numeric(`Find the next number: ${a}, ${a*2+1}, ${a*4+3}, ${a*8+7}, ?`,a*16+15,'Each term doubles and adds the next odd number.')}
+ if(levelN===3 && game.id==='arithmetic'){let a=rand(120,400),p=rand(5,35);q=numeric(`A product costs ₹${a}. It gets a ${p}% discount. Find the selling price.`,(a*(100-p)/100).toFixed(2),`Selling price = ${a} × (100 − ${p}) / 100.`)}
+ if(!q.typed){
+   let distract=[q.answer];
+   if(game.id==='colour')distract=['Red','Blue','Green','Yellow'];
+   else if(game.id==='blood')distract=['Brother','Sister','Uncle','Aunt','Grandfather','Mother'];
+   else if(game.id==='analogy')distract=['Fish : Swim','Knife : Cut','School : Teacher','Cat : Puppy'];
+   else if(game.id==='direction')distract=['North','South','East','North-East'];
+   else if(game.id==='coding')distract=[q.answer,'DBU','EPH','TVM'];
+   else if(game.id==='clock')distract=[q.answer,'45°','90°','120°'];
+   else {let n=Number(q.answer);distract=[q.answer,String(n+rand(2,9)),String(Math.max(0,n-rand(2,8))),String(n*2+1)]}
+   if(!distract.includes(q.answer))distract[0]=q.answer;
+   q.options=shuffle([...new Set(distract)]).slice(0,4);
+   if(!q.options.includes(q.answer))q.options[0]=q.answer;
+ }
+ const key=q.question;
+ if(seenQuestions.has(key)){ // Small collision guard: regenerate once.
+   if(game.id==='series')q.question+=' (new challenge)';
+   else q.question+=' — challenge '+rand(2,99);
+ }
+ seenQuestions.add(q.question);
+ return q;
+}
+function startGame(m,d){mode=m;difficulty=d||'easy';lastMode=m;lastDifficulty=d||'easy';score=0;answered=0;correct=0;streak=0;questionCount=0;seenQuestions=new Set();show('quiz');$('quizCategory').textContent=game.name;nextQuestion()}
+function nextQuestion(){
+ q=makeQ();attempts=0;locked=false;questionCount++;$('question').textContent=q.question;$('difficultyLabel').textContent=(mode==='endless'?(questionCount<=5?'BASIC':questionCount<=12?'MODERATE':'ADVANCE'):difficulty).toUpperCase();$('questionNo').textContent='Question '+questionCount;$('score').textContent=score;$('streak').textContent=streak;$('feedback').textContent='';$('nextBtn').classList.add('hidden');$('attemptLabel').textContent=q.typed?'3 attempts':'';
+ $('mcqOptions').classList.toggle('hidden',q.typed);$('typedArea').classList.toggle('hidden',!q.typed);$('typedAnswer').value='';
+ if(q.typed){$('typedAnswer').focus()}else{$('mcqOptions').innerHTML=q.options.map((o,i)=>`<button class="opt" onclick="chooseAnswer(this,${JSON.stringify(o).replace(/"/g,'&quot;')})"><b>${'ABCD'[i]}.</b> ${o}</button>`).join('')}
+ $('quizProgress').style.width=(mode==='endless'?Math.min(100,questionCount*4):Math.min(100,questionCount*10))+'%';
+}
+function normalize(s){return String(s).trim().toLowerCase().replace(/[₹,\s]/g,'').replace(/°/g,'')}
+function chooseAnswer(el,val){if(locked)return;locked=true;answered++;let ok=normalize(val)===normalize(q.answer);if(ok){correct++;streak++;score+=10+(streak>2?5:0);el.classList.add('correct');$('feedback').textContent='✓ Correct! '+q.explain}else{streak=0;el.classList.add('wrong');$('feedback').textContent='✗ Correct answer: '+q.answer+'. '+q.explain}document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(normalize(b.textContent.replace(/^[A-D]\.\s*/,''))===normalize(q.answer))b.classList.add('correct')});$('score').textContent=score;$('streak').textContent=streak;$('nextBtn').classList.remove('hidden')}
+function submitTyped(){if(locked)return;let val=$('typedAnswer').value;if(!val.trim()){toast('Please enter an answer.');return}attempts++;$('attemptLabel').textContent=(3-attempts)+' attempts left';if(normalize(val)===normalize(q.answer)){locked=true;answered++;correct++;streak++;score+=10+(streak>2?5:0);$('feedback').textContent='✓ Correct! '+q.explain;$('nextBtn').classList.remove('hidden')}else if(attempts>=3){locked=true;answered++;streak=0;$('feedback').textContent='✗ No attempts left. Answer: '+q.answer+'. '+q.explain;$('nextBtn').classList.remove('hidden')}else{$('feedback').textContent='Not quite — try again. '+(3-attempts)+' attempts remaining.'}$('score').textContent=score;$('streak').textContent=streak}
+function pauseGame(){finish()}
+function finish(){let earned=score;xp+=earned;level=Math.floor(xp/100)+1;$('xp').textContent=xp;$('level').textContent=level;$('progressLabel').textContent=(xp%100)+' / 100 XP';$('progressBar').style.width=(xp%100)+'%';let awards=[];if(correct>=1)awards.push('🥇 First Victory');if(correct>=5)awards.push('🔥 Sharp Mind');if(streak>=3)awards.push('⚡ Streak Master');if(score>=100)awards.push('🏆 Century Club');$('awards').innerHTML=awards.length?awards.map(a=>`<span class="award">${a}</span>`).join(''):'<span class="award">🔒 First Victory</span>';$('resultAwards').innerHTML=awards.map(a=>`<span class="award">${a}</span>`).join('');$('finalScore').textContent=score;$('resultTitle').textContent=correct>=5?'Excellent performance!':correct>0?'Well played!':'Keep practising!';$('resultMedal').textContent=correct>=5?'🏆':correct>0?'🥈':'🎯';$('resultSummary').textContent=`You answered ${answered} questions, with ${correct} correct. Accuracy: ${answered?Math.round(correct/answered*100):0}%. You earned ${earned} XP.`;show('result')}
+function replay(){startGame(lastMode,lastDifficulty)}
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1800)}
+window.addEventListener('keydown',e=>{if(e.key==='Enter'&&$('quiz').classList.contains('active')&&q?.typed)submitTyped();if(e.key==='Escape'&&$('quiz').classList.contains('active'))pauseGame()});
+window.addEventListener('popstate',()=>{if($('quiz').classList.contains('active'))pauseGame();else if($('choose').classList.contains('active'))goHome();else goHome()});
+function pushNav(){history.pushState({page:'metmik'},'','#play')}
+const oldChoose=chooseGame;chooseGame=function(id){oldChoose(id);pushNav()};
+renderGames();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body>
+</html>
